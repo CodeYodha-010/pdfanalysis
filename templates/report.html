@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Action Impact Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .subtitle { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; }
+        .summary { background: #1e293b; color: #f1f5f9; padding: 1rem 1.5rem; border-radius: 8px; margin-bottom: 2rem; font-size: 0.95rem; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        th { background: #1e293b; color: white; padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        td { padding: 0.875rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #f8fafc; }
+        .rank { font-weight: 700; font-size: 1.1rem; color: #1e293b; }
+        .score { padding: 0.25rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.95rem; display: inline-block; min-width: 3.5rem; text-align: center; }
+        .score-high { background: #dcfce7; color: #166534; }
+        .score-mid { background: #fef9c3; color: #854d0e; }
+        .score-low { background: #fee2e2; color: #991b1b; }
+        .company { font-weight: 600; }
+        .action-type { color: #6366f1; font-weight: 500; }
+        .sector { color: #64748b; }
+        .justification { color: #475569; font-size: 0.85rem; line-height: 1.4; max-width: 300px; }
+        .value { font-weight: 500; font-variant-numeric: tabular-nums; }
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            th, td { padding: 0.5rem; font-size: 0.8rem; }
+            .justification { max-width: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Corporate Action Impact Scoring Report</h1>
+        <p class="subtitle">Generated on: {{ date }}</p>
+        <div class="summary">
+            <strong>Top 3:</strong>
+            {% for r in results[:3] %}
+                {{ r.company_name }} ({{ r.score }}){% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Company</th>
+                    <th>Action Type</th>
+                    <th>Value (₹ Cr)</th>
+                    <th>Sector</th>
+                    <th>Score</th>
+                    <th>Justification</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr>
+                    <td class="rank">{{ r.rank }}</td>
+                    <td class="company">{{ r.company_name }}</td>
+                    <td class="action-type">{{ r.action_type }}</td>
+                    <td class="value">
+                        {% if r.financial_value_cr is not none %}
+                            ₹{{ "{:,.1f}".format(r.financial_value_cr) }} Cr
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td class="sector">{{ r.sector }}</td>
+                    <td>
+                        {% if r.score >= 7.0 %}
+                            <span class="score score-high">{{ r.score }}</span>
+                        {% elif r.score >= 4.0 %}
+                            <span class="score score-mid">{{ r.score }}</span>
+                        {% else %}
+                            <span class="score score-low">{{ r.score }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="justification">{{ r.justification }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

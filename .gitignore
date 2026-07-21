@@ -1,0 +1,21 @@
+# Environment variables (contains API keys)
+.env
+
+# Downloaded PDFs (large files, not needed in repo)
+pdfs/
+
+# Generated output
+output/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

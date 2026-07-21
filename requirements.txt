@@ -1,0 +1,5 @@
+requests
+pymupdf
+groq
+jinja2
+python-dotenv
